@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>غُرزة للتطريز</title>
+<meta name="claude:search" content="An Arabic and English online shop for hand-embroidered bags, dresses and shawls. A 3D olive tree made of cross-stitches grows from an embroidered cloth; as you scroll, the wind takes its leaves and the same stitches become a bag. Visitors switch language and thread colours, search, save pieces, design their own embroidery with motifs and a stitched name, fill a cart and go through a demo checkout. Also: tatreez boutique, scroll-story storefront, portfolio website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ahmed Ageib">
+<meta name="description" content="شنط وأثواب وشالات مطرّزة غرزة غرزة.">
+<meta name="theme-color" content="#0c1209">
+<meta property="og:type" content="website">
+<meta property="og:title" content="غُرزة للتطريز">
+<meta property="og:description" content="شجرة زيتون من غرز، تاخذ الريح ورقها ويصير شنطة. متجر تطريز فلسطيني تجريبي.">
+<meta property="og:url" content="https://ahmedprgice.github.io/ghurza/"><meta property="og:image" content="https://ahmedprgice.github.io/ghurza/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#collection">انتقل إلى المجموعة</a>
+
+<header id="top" class="on-dark">
+  <a class="logo" href="#home">غُرزة</a>
+  <nav aria-label="الأقسام">
+    <a href="#studio">صمّم قطعتك</a><a href="#stitches">التطريز</a><a href="#bag">الشنطة</a><a href="#collection">المجموعة</a><a href="#about">قصتنا</a><a href="#contact">احكي معنا</a>
+  </nav>
+  <div class="tools"><button data-act="search">بحث</button><a href="#saved">المحفوظات</a><button data-act="lang" data-keep>English</button></div>
+  <button id="menuBtn" class="link" aria-haspopup="dialog">القائمة</button>
+  <button id="cartBtn" class="cart-btn" aria-haspopup="dialog"><span>السلة</span><b id="cartCount">0</b></button>
+</header>
+
+<main id="home" data-view="home">
+  <section id="story" aria-label="من الشجرة إلى الشنطة">
+    <i class="mark" id="stitches" style="--at:.3"></i><i class="mark" id="bag" style="--at:1"></i>
+    <div class="stage">
+      <div class="glow"></div><i class="sun"></i><div class="day"></div>
+      <h1>غُرزة</h1>
+      <canvas id="gl" aria-label="شجرة زيتون مطرّزة تتطاير غرزها وتصير شنطة" role="img"></canvas>
+
+      <canvas id="flatStar" width="900" height="900" aria-hidden="true"></canvas>
+
+      <div class="hero" data-from="-1" data-to=".1">
+        <p class="lead">تطريز من أرض الزيتون، غرزة غرزة.</p>
+        <div class="spools" role="radiogroup" aria-label="لون الخيط" data-colors></div>
+      </div>
+      <p class="say" data-from=".2" data-to=".4">قرّب أكثر.<br>كل ورقة غرز.</p>
+      <p class="say" data-from=".7" data-to=".86">نفس الغرز،<br>صارت شنطة.</p>
+      <p class="hint" data-from="-1" data-to=".05">انزل</p>
+
+      <div class="buy" data-from=".94" data-to="2">
+        <h2>شنطة الزيتونة</h2>
+        <p>قماش ثقيل، وشجرة زيتون كاملة مطرّزة على وجهها.</p>
+        <p class="price" id="heroPrice"></p>
+        <div class="row"><span>لون الخيط</span><div class="dots" role="radiogroup" aria-label="لون الخيط" data-colors></div></div>
+        <button class="btn" id="heroAdd">أضف للسلة</button>
+        <p class="small">اسحب الشنطة لتلفّها، أو <a href="#olive-bag">شوف تفاصيلها</a></p>
+      </div>
+      <div id="drag" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="collection" class="band">
+    <div class="head"><h2>المجموعة</h2><div class="filters" id="filters" role="group" aria-label="تصفية المجموعة"></div><label class="sort"><span>الترتيب</span><select id="sort"></select></label></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="yours" class="band yours">
+    <div><h2>اسمك، مطرّز</h2><p>اكتب اسمًا وشوفه يصير غرز. بعدها ضيف له نجوم وسرو، وحطّه على مخدّة أو شنطة أو ثوب.</p>
+      <form id="tForm"><label for="tName">الاسم</label><div><input id="tName" maxlength="14" autocomplete="off" placeholder="سلمى"><button class="btn">كمّل التصميم</button></div></form></div>
+    <canvas id="tView" width="900" height="900" data-art="cushion" role="img" aria-label="مخدّة مطرّز عليها الاسم"></canvas>
+  </section>
+
+  <section id="motifs" class="band dark">
+    <h2>لكل غرزة اسم</h2>
+    <p class="intro">التطريز الفلسطيني لغة. أدرجته اليونسكو على قائمة التراث الثقافي غير المادي عام 2021، وهذه أربع كلمات منه تلاقيها في كل قطعة عندنا.</p>
+    <div class="motifs" id="motifGrid"></div>
+  </section>
+
+  <section id="care" class="band care">
+    <h2>قبل ما تطلب</h2>
+    <div class="faq">
+      <details open><summary>كيف أختار المقاس؟</summary>
+        <div class="scroll"><table><thead><tr><th>المقاس</th><th>الصدر</th><th>الخصر</th><th>الطول</th></tr></thead>
+        <tbody><tr><td>S</td><td><bdi>92</bdi></td><td><bdi>78</bdi></td><td><bdi>140</bdi></td></tr><tr><td>M</td><td><bdi>98</bdi></td><td><bdi>84</bdi></td><td><bdi>142</bdi></td></tr><tr><td>L</td><td><bdi>106</bdi></td><td><bdi>92</bdi></td><td><bdi>144</bdi></td></tr><tr><td>XL</td><td><bdi>114</bdi></td><td><bdi>100</bdi></td><td><bdi>146</bdi></td></tr></tbody></table></div>
+        <p>القياسات بالسنتيمتر للثوب نفسه وهو مفرود. إذا كنت بين مقاسين، خذ الأكبر.</p></details>
+      <details><summary>كيف أغسل القطعة المطرّزة؟</summary><p>غسيل يدوي بماء بارد وصابون خفيف، بدون نقع وبدون عصر. انشرها مقلوبة في الظل، واكوِها من الخلف على حرارة منخفضة.</p></details>
+      <details><summary>كيف أدفع؟</summary><p>الدفع نقدًا عند الاستلام. ما بنطلب رقم بطاقة ولا بنحفظه.</p></details>
+      <details><summary>كم يكلّف التوصيل؟</summary><p id="shipText"></p></details>
+    </div>
+  </section>
+</main>
+
+<main data-view="product" class="product" hidden>
+  <div class="viewer"><canvas id="pCanvas" tabindex="0"></canvas><div class="tabs" id="pTabs" role="group" aria-label="زاوية العرض"></div></div>
+  <div class="info">
+    <a class="back" href="#collection">رجوع للمجموعة</a>
+    <div class="named"><h1 id="pName"></h1><span id="pHeart"></span></div><p id="pDesc"></p><p class="price" id="pPrice"></p>
+    <div class="row"><span>لون الخيط</span><div class="dots" role="radiogroup" aria-label="لون الخيط" data-colors></div></div>
+    <div class="row" id="pSizeRow"><span>المقاس</span><div class="sizes" id="pSizes" role="radiogroup" aria-label="المقاس"></div></div>
+    <button class="link" id="pSizeChart">جدول المقاسات</button>
+    <div class="row"><span>الكمية</span><div class="qty"><button id="pPlus" aria-label="زِد واحدة">+</button><b id="pCount" aria-live="polite">1</b><button id="pMinus" aria-label="أنقص واحدة">−</button></div></div>
+    <button class="btn" id="pAdd">أضف للسلة</button>
+    <dl id="pFacts"></dl>
+  </div>
+  <section class="more"><h2>قطع ثانية</h2><div class="grid" id="pMore"></div></section>
+</main>
+
+<main data-view="checkout" class="checkout" hidden>
+  <div class="form">
+    <a class="back" href="#collection">كمّل تسوّق</a>
+    <h1>الدفع</h1>
+    <div id="coItems"></div>
+    <form id="form" novalidate>
+      <label for="f-name">الاسم</label><input id="f-name" name="name" autocomplete="name" placeholder="اسمك الكامل"><p class="err" id="e-name"></p>
+      <label for="f-phone">رقم الجوال</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="059 555 0142"><p class="err" id="e-phone"></p>
+      <label for="f-area">منطقة التوصيل</label><select id="f-area" name="area"></select>
+      <label for="f-address">المدينة والعنوان</label><input id="f-address" name="address" autocomplete="street-address" placeholder="رام الله، شارع الإرسال، عمارة 12"><p class="err" id="e-address"></p>
+      <label for="f-note">ملاحظة (اختياري)</label><textarea id="f-note" name="note" rows="2" placeholder="وقت يناسبك للتوصيل"></textarea>
+      <label class="check"><input type="checkbox" id="f-gift" name="gift"> غلّفوها هدية</label>
+      <dl class="sum" id="coSum"></dl>
+      <button class="btn">أكّد الطلب</button>
+      <p class="small" id="coNote">الدفع نقدًا عند الاستلام. هذا متجر تجريبي: الطلب يُحفظ على جهازك فقط ولا يُرسل لأحد.</p>
+    </form>
+  </div>
+  <canvas id="coArt" width="1000" height="1250" aria-label="شنطة مطرّزة بشجرة زيتون" role="img"></canvas>
+</main>
+
+<main data-view="order" class="order" hidden>
+  <h1>وصلت آخر غرزة</h1>
+  <p id="orLead"></p>
+  <div id="orBody"></div>
+  <p><a class="btn" id="orSend" target="_blank" rel="noopener" hidden>أرسل الطلب على واتساب</a><button class="btn" id="orCopy">انسخ ملخّص الطلب</button> <a class="back" href="#collection">رجوع للمجموعة</a></p>
+  <div id="orList"></div>
+</main>
+
+<main data-view="saved" class="page" hidden><section class="band"><h1>قطع حفظتها</h1><div class="grid" id="savedGrid"></div></section></main>
+
+<main data-view="studio" class="studio" hidden>
+  <div class="sviewer"><canvas id="sView" role="img" aria-label="تصميمك على القطعة"></canvas><button id="sLook" class="chip"></button></div>
+  <div class="panel">
+    <h1>صمّم قطعتك</h1>
+    <div class="chips" id="sPieces" role="radiogroup" aria-label="القطعة"></div>
+    <div class="row"><span>لون الخيط</span><div class="dots" role="radiogroup" aria-label="لون الخيط" data-colors></div></div>
+    <h2>ضيف زخرفة</h2>
+    <div class="smotifs" id="sMotifs"></div>
+    <form id="sNameForm"><label for="sName">أو اكتب اسمًا</label><div><input id="sName" maxlength="14" autocomplete="off" placeholder="سلمى"><button class="btn">طرّزه</button></div></form>
+    <h2>رتّبها على الشبكة</h2>
+    <p class="small" id="sHelp">اسحب أي زخرفة لمكانها، أو اخترها وحرّكها بالأسهم.</p>
+    <canvas id="sBoard" width="860" height="860" tabindex="0" role="application" aria-label="شبكة التصميم" aria-describedby="sHelp"></canvas>
+    <div class="bar"><button class="link" id="sUndo">تراجع</button><button class="link" id="sClear">امسح الكل</button></div>
+    <div class="chips" id="sParts" role="group" aria-label="قطع التصميم"></div>
+    <div class="stools" id="sTools"><div class="dots" id="sInk" role="radiogroup" aria-label="لون الزخرفة"></div><button class="link" id="sBig"></button><button class="link" id="sFour">كرّرها 4 مرات</button><button class="link" id="sDrop">شيلها</button></div>
+    <h2>أو ابدأ من تصميم جاهز</h2>
+    <div class="bar" id="sReady"></div>
+    <div class="row" id="sSizeRow"><span>المقاس</span><div class="sizes" id="sSizes" role="radiogroup" aria-label="المقاس"></div></div>
+    <div class="row total"><span id="sCount"></span><b class="price" id="sPrice"></b></div>
+    <div class="two"><button class="btn quiet" id="sPlay">شوفها تتطرّز</button><button class="btn" id="sAdd">أضف للسلة</button></div>
+  </div>
+</main>
+
+<main data-view="about" class="page" hidden>
+  <section class="split">
+    <div class="pad"><h1>شجرة من غرز، وموقع من غرز</h1>
+      <p>غُرزة متجر متخيَّل للتطريز الفلسطيني. اخترنا الزيتونة لأنها مثل التطريز: تكبر على مهل، وتنتقل من جيل لجيل.</p>
+      <p>عشان هيك بنينا الموقع نفسه من غرز. كل صورة فيه مرسومة غرزة غرزة من نفس الزخارف، بدون أي صورة فوتوغرافية.</p>
+      <a class="btn" href="#collection">شوف المجموعة</a></div>
+    <canvas width="1000" height="1100" data-art="thobe" data-focus="chest" role="img" aria-label="صدر الثوب المطرّز عن قرب"></canvas>
+  </section>
+  <section class="band dark"><h2>من الخيط للثوب</h2>
+    <ol class="steps">
+      <li><h3>العدّ</h3><p>التطريز يمشي على عدد الخيوط. غلطة في أول صف تبان في آخر صف، فالعدّ أول الشغل.</p></li>
+      <li><h3>القَبّة</h3><p>صدر الثوب يتطرّز لحاله قبل ما يتركّب، لأنه أكثر قطعة فيها شغل.</p></li>
+      <li><h3>البنايق والأكمام</h3><p>جوانب التنورة والأكمام تاخذ أغصان زيتون طويلة.</p></li>
+      <li><h3>التجميع</h3><p>القطع المطرّزة تتخيّط مع بعض، وبعدها يتشطّب الذيل والياقة.</p></li>
+    </ol></section>
+</main>
+
+<main data-view="contact" class="page narrow" hidden>
+  <h1>احكي معنا</h1>
+  <p>سؤال عن مقاس، أو لون خيط مش موجود، أو قطعة بدك تطلبها خصيصًا.</p>
+  <p id="ctDirect"></p>
+  <form id="ctForm" novalidate>
+    <label for="c-name">الاسم</label><input id="c-name" autocomplete="name"><p class="err" id="ce-name"></p>
+    <label for="c-topic">الموضوع</label><select id="c-topic"><option>سؤال عن مقاس</option><option>طلب خاص</option><option>طلب سابق</option><option>شيء ثاني</option></select>
+    <label for="c-text">رسالتك</label><textarea id="c-text" rows="5"></textarea><p class="err" id="ce-text"></p>
+    <button class="btn" id="ctGo"></button>
+    <p class="small" id="ctNote"></p>
+  </form>
+</main>
+
+<main data-view="policies" class="page narrow" hidden>
+  <h1>التوصيل والإرجاع والخصوصية</h1>
+  <h2>التوصيل</h2><p id="polShip"></p><p>القطع الجاهزة تطلع خلال 3 أيام عمل. الثوب يحتاج من 3 إلى 5 أسابيع لأنه يتطرّز بعد الطلب.</p>
+  <h2>الإرجاع والتبديل</h2><p>عندك 14 يومًا من الاستلام لترجيع أي قطعة ما انلبست وما انغسلت. الثوب المطرّز بعد الطلب يتبدّل أو يتعدّل، ولا يُرجع.</p>
+  <h2>الخصوصية</h2><p>سلتك ومحفوظاتك ومسودّة العنوان وطلباتك محفوظة في متصفحك فقط. الموقع ما فيه إعلانات ولا أدوات تتبّع. الخط يتحمّل من خدمة Google Fonts، فيصل لها عنوان جهازك مثل أي موقع يستخدمها.</p>
+  <p><button class="link" id="wipe">امسح بياناتي من هذا المتصفح</button></p>
+  <p class="small">هذه سياسات مثال لمتجر تجريبي.</p>
+</main>
+
+<main data-view="project" class="page" hidden>
+  <section class="band"><h1>كيف انبنى هذا الموقع</h1>
+    <p class="intro">واجهة متجر كاملة بالعربي، مكتوبة بـ HTML وCSS وJavaScript بدون أي مكتبة. المشهد الافتتاحي ثلاثي الأبعاد ومرسوم مباشرة بـ WebGL2.</p>
+    <div class="lab"><canvas id="lab" width="1400" height="760" role="img" aria-label="الغرز بين شكل الشجرة وشكل الشنطة"></canvas>
+      <label for="labRange">حرّك الشريط: نفس الغرز من الشجرة إلى الشنطة</label><input type="range" id="labRange" min="0" max="100" value="46"></div>
+    <dl class="figures"><div><dt>غرزة في المشهد</dt><dd id="labCount"></dd></div><div><dt>أمر رسم واحد لكل الغرز</dt><dd>1</dd></div><div><dt>مكتبات خارجية</dt><dd>0</dd></div><div><dt>صور جاهزة في المتجر</dt><dd>0</dd></div></dl>
+  </section>
+  <section class="band dark" lang="en" dir="ltr"><h2>Case study</h2>
+    <div class="case">
+      <div><h3>The idea</h3><p>An olive tree stitches itself up from an embroidered cloth. Come closer and every leaf turns out to be cross-stitches. Scroll on and the wind takes them, and the same stitches sew themselves into a bag with the tree on its front.</p></div>
+      <div><h3>The scene</h3><p>The tree is grown by code: a twisted trunk, seven limbs, 1,450 leaves and 120 olives. Each stitch is one instanced quad that stores its place on the tree and its place on the bag. The vertex shader blends between them, and the fragment shader draws two crossed threads with their own highlight.</p></div>
+      <div><h3>The shop</h3><p>Filters, product pages, thread colours and sizes, a cart that is remembered, a validated checkout and an order summary. Product pictures are stitched on canvas from the same motif functions as the 3D scene.</p></div>
+      <div><h3>The details</h3><p>Right-to-left throughout, keyboard-operable pickers, dialogs that hold focus, a reduced-motion mode, and a still opening screen for browsers without WebGL2.</p></div>
+    </div>
+    <p class="credit"><span id="builtBy"></span>All code and artwork here were made from scratch with AI assistance (Claude).</p>
+  </section>
+</main>
+
+<footer>
+  <div><a class="logo" href="#home">غُرزة</a><p>تطريز فلسطيني، غرزة غرزة.</p></div>
+  <nav aria-label="المتجر"><b>المتجر</b><a href="#collection">المجموعة</a><a href="#studio">صمّم قطعتك</a><a href="#motifs">الزخارف</a><a href="#care">المقاسات والعناية</a><a href="#saved">المحفوظات</a><a href="#order">طلباتي</a></nav>
+  <nav aria-label="عن غُرزة"><b>غُرزة</b><a href="#about">قصتنا</a><a href="#contact">احكي معنا</a><a href="#policies">التوصيل والإرجاع والخصوصية</a></nav>
+  <nav aria-label="المشروع"><b>المشروع</b><a href="#project">كيف انبنى الموقع</a><span id="author"></span></nav>
+</footer>
+
+<dialog id="menu" aria-label="القائمة">
+  <div class="cart-in"><div class="cart-head"><h2>القائمة</h2><button class="link" id="menuClose">إغلاق</button></div>
+  <nav><button data-act="search">بحث</button><a href="#home">الرئيسية</a><a href="#bag">الشنطة</a><a href="#collection">المجموعة</a><a href="#studio">صمّم قطعتك</a><a href="#motifs">الزخارف</a><a href="#care">المقاسات والعناية</a><a href="#saved">المحفوظات</a><a href="#order">طلباتي</a><a href="#about">قصتنا</a><a href="#contact">احكي معنا</a><a href="#policies">التوصيل والإرجاع</a><a href="#project">كيف انبنى الموقع</a><button data-act="lang" data-keep>English</button></nav></div>
+</dialog>
+<dialog id="search" aria-label="بحث">
+  <form id="searchForm"><label for="q">دوّر على قطعة</label><div><input id="q" type="search" autocomplete="off" placeholder="نجمة، شنطة، هدية"><button type="button" class="link" data-close>إغلاق</button></div></form>
+  <div id="hits" aria-live="polite"></div>
+</dialog>
+<dialog id="sizeBox" aria-label="جدول المقاسات"><div class="cart-head"><h2>جدول المقاسات</h2><button class="link" data-close>إغلاق</button></div><div class="scroll" id="sizeTable"></div><p class="small">القياسات بالسنتيمتر للثوب نفسه وهو مفرود. إذا كنت بين مقاسين، خذ الأكبر.</p></dialog>
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cart-in">
+    <div class="cart-head"><h2 id="cartTitle">سلتك</h2><button class="link" id="cartClose">إغلاق</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-foot"><p><span>المجموع</span><b id="cartTotal"></b></p><button class="btn" id="cartGo">كمّل للدفع</button></div>
+  </div>
+</dialog>
+<p id="toast" role="status"></p>
+
+<noscript><p style="padding:90px 20px">الموقع يحتاج JavaScript حتى يشتغل.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/motifs.js"></script>
+<script src="js/design.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/art.js"></script>
+<script src="js/products.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
